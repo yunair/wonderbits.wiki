@@ -39,11 +39,13 @@ WBBle.init(this)
 
 ## 连接蓝牙设备
 
-当扫描成功后，用户主动点击某个蓝牙设备，则需要进行连接
+当扫描成功后，用户主动点击某个蓝牙设备，则需要进行连接。
+
+假设：
 蓝牙设备列表为`List<BleScanDevice> devices`,用户选中第1个蓝牙设备
 
 ~~~ java
-WBBle.get().connectDevice(this, devices[0].device, new IConnectCallback() {
+WBBle.get().connectDevice(this, devices.get(0).getDevice(), new IConnectCallback() {
             @Override
             public void onFailed(@NotNull String s) {
                 
