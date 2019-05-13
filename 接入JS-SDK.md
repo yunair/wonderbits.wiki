@@ -21,43 +21,49 @@ WBBle.init(this)
 ## 扫描蓝牙设备
 
 ~~~ java
- WBBle.get().startScan(object : IScanCallback {
-            override fun onFailed(msg: String) {
-            // 申请打开蓝牙
-            WBBle.get().requestBluetoothEnable(this@MainActivity)
+ WBBle.get().startScan(new IScanCallback() {
+            @Override
+            public void onFailed(@NotNull String msg) {
+                // 申请打开蓝牙
+                WBBle.get().requestBluetoothEnable(context)
                 Log.e(TAG, msg)
             }
 
-            override fun onSuccess(devices: List<BleScanDevice>) {
-                toast("扫描成功")
+            @Override
+            public void onSuccess(@NotNull List<? extends BleScanDevice> list) {
+                // 扫描成功
                 // devices为扫描到的蓝牙设备列表
             }
-
-        })
-~~~
-
+        });
+~~~            
 
 ## 连接蓝牙设备
 
 当扫描成功后，用户主动点击某个蓝牙设备，则需要进行连接
 
 ~~~ java
-WBBle.get().connectDevice(this, devices[0].device, object : IConnectCallback {
-                override fun onConnected() {
-                    runOnUiThread {
-                        toast("成功连接设备")
+WBBle.get().connectDevice(this, devices[0].device, new IConnectCallback() {
+            @Override
+            public void onFailed(@NotNull String s) {
+                
+            }
+
+            @Override
+            public void onConnected() {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        // 成功连接设备进行你的处理
                     }
-                }
+                });
 
-                override fun onDisconnected() {
-                }
+            }
 
-                override fun onFailed(msg: String) {
-                    runOnUiThread { toast(msg) }
-                    Log.e(TAG, msg)
-                }
+            @Override
+            public void onDisconnected() {
 
-            })
+            }
+        });
 ~~~
 
 ## 连接蓝牙成功
