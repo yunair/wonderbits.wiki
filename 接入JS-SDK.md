@@ -40,6 +40,7 @@ WBBle.init(this)
 ## 连接蓝牙设备
 
 当扫描成功后，用户主动点击某个蓝牙设备，则需要进行连接
+蓝牙设备列表为`List<BleScanDevice> devices`,用户选中第1个蓝牙设备
 
 ~~~ java
 WBBle.get().connectDevice(this, devices[0].device, new IConnectCallback() {
