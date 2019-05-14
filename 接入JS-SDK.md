@@ -8,14 +8,26 @@ min sdk > 21
 在app.gradle下
 加入
 ~~~ gradle
-implementation "cn.wonderbits:ble:1.0.3"
+implementation "cn.wonderbits:ble:1.0.5"
+~~~
+
+## 配置 packagingOptions
+
+在项目`build.gradle`文件里的加入packagingOptions设置。
+
+~~~ gradle
+android {
+    packagingOptions {
+        exclude 'META-INF/INDEX.LIST'
+        exclude 'META-INF/io.netty.versions.properties'
+    }
+} 
 ~~~
 
 ## 初始化wonderbits
 
 ~~~ java
-WBBle.init(this)
-.setDebuggable(true) // 会输出日志和错误toast
+WBBle.init(this).setDebuggable(true); // 会输出日志和错误toast
 ~~~
 
 ## 扫描蓝牙设备
@@ -25,7 +37,7 @@ WBBle.init(this)
             @Override
             public void onFailed(@NotNull String msg) {
                 // 申请打开蓝牙
-                WBBle.get().requestBluetoothEnable(context)
+                WBBle.get().requestBluetoothEnable(context);
                 Log.e(TAG, msg)
             }
 
@@ -47,7 +59,7 @@ WBBle.init(this)
 ~~~ java
 WBBle.get().connectDevice(this, devices.get(0).getDevice(), new IConnectCallback() {
             @Override
-            public void onFailed(@NotNull String s) {
+            public void onFailed(@NotNull String msg) {
                 
             }
 
