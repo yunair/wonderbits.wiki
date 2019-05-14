@@ -27,7 +27,8 @@ android {
 ## 初始化wonderbits
 
 ~~~ java
-WBBle.init(this).setDebuggable(true); // 会输出日志和错误toast
+WBBle.init(this)
+     .setDebuggable(true); // 会输出日志和错误toast
 ~~~
 
 ## 扫描蓝牙设备
@@ -44,7 +45,8 @@ WBBle.init(this).setDebuggable(true); // 会输出日志和错误toast
             @Override
             public void onSuccess(@NotNull List<? extends BleScanDevice> list) {
                 // 扫描成功
-                // devices为扫描到的蓝牙设备列表
+                // list为扫描到的蓝牙设备列表
+                // 包含蓝牙名称和MAC地址
             }
         });
 ~~~            
@@ -53,14 +55,13 @@ WBBle.init(this).setDebuggable(true); // 会输出日志和错误toast
 
 当扫描成功后，用户主动点击某个蓝牙设备，则需要进行连接。
 
-假设：
-蓝牙设备列表为`List<BleScanDevice> devices`,用户选中第1个蓝牙设备
+扫描成功获取的蓝牙设备列表为`List<BleScanDevice> devices`, 用户选中第1个蓝牙设备，连接蓝牙代码如下：
 
 ~~~ java
 WBBle.get().connectDevice(this, devices.get(0).getDevice(), new IConnectCallback() {
             @Override
             public void onFailed(@NotNull String msg) {
-                
+                // 连接失败
             }
 
             @Override
