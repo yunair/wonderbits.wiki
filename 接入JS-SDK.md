@@ -8,7 +8,7 @@ min sdk > 21
 在app.gradle下
 加入
 ~~~ gradle
-implementation "cn.wonderbits:ble:1.0.5"
+implementation "cn.wonderbits:ble:1.1.1"
 ~~~
 
 ## 配置 packagingOptions
@@ -58,7 +58,7 @@ WBBle.init(this)
 扫描成功获取的蓝牙设备列表为`List<BleScanDevice> devices`, 用户选中第1个蓝牙设备，连接蓝牙代码如下：
 
 ~~~ java
-WBBle.get().connectDevice(this, devices.get(0).getDevice(), new IConnectCallback() {
+WBBle.get().connectDevice(this, devices.get(0).getDevice().getAddress(), new IConnectCallback() {
             @Override
             public void onFailed(@NotNull String msg) {
                 // 连接失败
