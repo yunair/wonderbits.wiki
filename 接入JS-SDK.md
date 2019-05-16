@@ -87,3 +87,9 @@ WBBle.get().connectDevice(this, devices.get(0).getDevice().getAddress(), new ICo
 这样就成功开启服务，等待JS SDK连接了。
 
 返回[JS SDK文档](http://js.doc.wonderbits.cn)进行接下来操作即可。
+
+## 退出App时关闭服务
+
+~~~ java
+WBBle.get().close();
+~~~
