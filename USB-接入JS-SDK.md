@@ -8,7 +8,7 @@ min sdk > 21
 在app.gradle下
 加入
 ~~~ gradle
-implementation 'cn.wonderbits:usb:1.0.0'
+implementation 'cn.wonderbits:usb:1.0.1'
 ~~~
 
 ## 配置 packagingOptions
@@ -22,6 +22,24 @@ android {
         exclude 'META-INF/io.netty.versions.properties'
     }
 } 
+~~~
+
+## 添加配置到你的项目中
+
+- 复制[device_filter.xml](https://raw.githubusercontent.com/yunair/wonderbits/master/app/src/main/res/xml/device_filter.xml) 到你项目的`res/xml/`目录下.
+- 配置你的`AndroidManifest.xml`文件，当usb设备插入时，获取通知。
+
+~~~ xml
+<activity
+    android:name="..."
+    ...>
+  <intent-filter>
+    <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+  </intent-filter>
+  <meta-data
+      android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+      android:resource="@xml/device_filter" />
+</activity>
 ~~~
 
 ## 初始化wonderbits
