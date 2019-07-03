@@ -24,6 +24,16 @@ android {
 } 
 ~~~
 
+## 配置compileOptions
+
+~~~ gradle
+android{
+ compileOptions {
+    sourceCompatibility 
+    targetCompatibility 1.8
+ }
+}
+
 ## 添加配置到你的项目中
 
 - 复制[device_filter.xml](https://raw.githubusercontent.com/yunair/wonderbits/master/app/src/main/res/xml/device_filter.xml) 到你项目的`res/xml/`目录下.
