@@ -8,7 +8,7 @@ min sdk > 21
 在app.gradle下
 加入
 ~~~ gradle
-implementation 'cn.wonderbits:usb:1.0.1'
+implementation 'cn.wonderbits:usb:1.0.2'
 ~~~
 
 ## 配置 packagingOptions
