@@ -35,6 +35,20 @@ android{
 }
 ~~~
 
+## 配置Jitpack依赖
+
+最外层build.gradle文件里
+
+
+~~~ gradle
+allprojects {
+    repositories {
+        // 原有的不变，新加入
+        maven { url "https://jitpack.io" }
+    }
+}
+~~~
+
 ## 添加配置到你的项目中
 
 - 复制[device_filter.xml](https://raw.githubusercontent.com/yunair/wonderbits/master/app/src/main/res/xml/device_filter.xml) 到你项目的`res/xml/`目录下.
