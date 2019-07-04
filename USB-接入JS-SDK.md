@@ -33,6 +33,7 @@ android{
     targetCompatibility 1.8
  }
 }
+~~~
 
 ## 添加配置到你的项目中
 
