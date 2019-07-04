@@ -29,7 +29,7 @@ android {
 ~~~ gradle
 android{
  compileOptions {
-    sourceCompatibility 
+    sourceCompatibility 1.8
     targetCompatibility 1.8
  }
 }
