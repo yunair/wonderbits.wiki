@@ -62,7 +62,7 @@ WBUsb.init(this)
 ## 扫描串口设备列表
 
 ~~~ java
-List<UsbSerialDriver> drivers = WBUsb.get().search();
+List<UsbDevice> drivers = WBUsb.get().search();
 ~~~            
 
 ## 连接串口设备
