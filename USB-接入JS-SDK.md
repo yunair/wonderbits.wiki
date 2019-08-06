@@ -8,7 +8,7 @@ min sdk > 21
 在app.gradle下
 加入
 ~~~ gradle
-implementation 'cn.wonderbits:usb:1.0.2'
+implementation 'cn.wonderbits:usb:1.0.7'
 ~~~
 
 ## 配置 packagingOptions
@@ -32,20 +32,6 @@ android{
     sourceCompatibility 1.8
     targetCompatibility 1.8
  }
-}
-~~~
-
-## 配置Jitpack依赖
-
-最外层build.gradle文件里
-
-
-~~~ gradle
-allprojects {
-    repositories {
-        // 原有的不变，新加入
-        maven { url "https://jitpack.io" }
-    }
 }
 ~~~
 
